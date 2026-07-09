@@ -1,0 +1,72 @@
+import { Request, Response } from 'express';
+import * as tmdbService from '../services/tmdbService';
+
+export const getPopular = async (req: Request, res: Response) => {
+  try {
+    const page = parseInt(req.query.page as string) || 1;
+    const data = await tmdbService.getPopularMovies(page);
+    res.json(data);
+  } catch (error) {
+    console.error('Get popular movies error:', error);
+    res.status(500).json({ message: 'Failed to fetch popular movies' });
+  }
+};
+
+export const getDetails = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const data = await tmdbService.getMovieDetails(id);
+    res.json(data);
+  } catch (error) {
+    console.error('Get movie details error:', error);
+    res.status(500).json({ message: 'Failed to fetch movie details' });
+  }
+};
+
+export const getByGenre = async (req: Request, res: Response) => {
+  try {
+    const { genreId } = req.params;
+    const page = parseInt(req.query.page as string) || 1;
+    const data = await tmdbService.getMoviesByGenre(parseInt(genreId), page);
+    res.json(data);
+  } catch (error) {
+    console.error('Get movies by genre error:', error);
+    res.status(500).json({ message: 'Failed to fetch movies by genre' });
+  }
+};
+
+export const getAllGenres = async (req: Request, res: Response) => {
+  try {
+    const data = await tmdbService.getGenres();
+    res.json(data);
+  } catch (error) {
+    console.error('Get genres error:', error);
+    res.status(500).json({ message: 'Failed to fetch genres' });
+  }
+};
+
+export const search = async (req: Request, res: Response) => {
+  try {
+    const query = req.query.q as string;
+    const page = parseInt(req.query.page as string) || 1;
+    if (!query) {
+      return res.status(400).json({ message: 'Query parameter "q" is required' });
+    }
+    const data = await tmdbService.searchMovies(query, page);
+    res.json(data);
+  } catch (error) {
+    console.error('Search movies error:', error);
+    res.status(500).json({ message: 'Failed to search movies' });
+  }
+};
+
+export const getVideos = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const data = await tmdbService.getMovieVideos(id);
+    res.json(data);
+  } catch (error) {
+    console.error('Get movie videos error:', error);
+    res.status(500).json({ message: 'Failed to fetch movie videos' });
+  }
+};
