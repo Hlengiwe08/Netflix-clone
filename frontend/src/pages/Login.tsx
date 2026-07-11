@@ -17,7 +17,7 @@ const Login = () => {
 
     try {
       await login(email, password);
-      navigate('/browse');
+      navigate('/profiles');
     } catch (err: any) {
       setError(err.response?.data?.message || 'Login failed');
     } finally {

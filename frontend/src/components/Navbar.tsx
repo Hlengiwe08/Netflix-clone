@@ -2,6 +2,7 @@ import { useState, useEffect, FormEvent } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Search, X, Bell, ChevronDown } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useProfile } from '../context/ProfileContext';
 
 const Navbar = () => {
   const [query, setQuery] = useState('');
@@ -9,6 +10,7 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const { user, logout } = useAuth();
+  const { activeProfile, clearActiveProfile } = useProfile();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -96,8 +98,11 @@ const Navbar = () => {
             onClick={() => setShowProfileMenu((prev) => !prev)}
             className="flex items-center gap-1"
           >
-            <div className="w-8 h-8 rounded bg-red-600 flex items-center justify-center text-white text-sm font-semibold">
-              {user?.name?.charAt(0).toUpperCase()}
+            <div
+              className="w-8 h-8 rounded flex items-center justify-center text-white text-sm font-semibold"
+              style={{ backgroundColor: activeProfile?.color || '#e50914' }}
+            >
+              {activeProfile?.name?.charAt(0).toUpperCase() || user?.name?.charAt(0).toUpperCase()}
             </div>
             <ChevronDown
               size={16}
@@ -108,8 +113,17 @@ const Navbar = () => {
           {showProfileMenu && (
             <div className="absolute right-0 mt-2 w-48 bg-black/95 border border-white/10 rounded shadow-lg py-2">
               <div className="px-4 py-2 text-neutral-300 text-sm border-b border-white/10">
-                {user?.name}
+                {activeProfile?.name}
               </div>
+              <button
+                onClick={() => {
+                  clearActiveProfile();
+                  navigate('/profiles');
+                }}
+                className="w-full text-left px-4 py-2 text-white text-sm hover:bg-white/10 transition"
+              >
+                Switch Profiles
+              </button>
               <button
                 onClick={logout}
                 className="w-full text-left px-4 py-2 text-white text-sm hover:bg-white/10 transition"

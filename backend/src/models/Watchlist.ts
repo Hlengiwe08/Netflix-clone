@@ -2,6 +2,7 @@ import mongoose, { Schema, Document } from 'mongoose';
 
 export interface IWatchlistItem extends Document {
   userId: mongoose.Types.ObjectId;
+  profileId: mongoose.Types.ObjectId;
   tmdbId: number;
   title: string;
   posterPath: string;
@@ -13,6 +14,11 @@ const WatchlistSchema: Schema = new Schema({
   userId: {
     type: Schema.Types.ObjectId,
     ref: 'User',
+    required: true,
+  },
+  profileId: {
+    type: Schema.Types.ObjectId,
+    ref: 'Profile',
     required: true,
   },
   tmdbId: {
@@ -37,7 +43,7 @@ const WatchlistSchema: Schema = new Schema({
   },
 });
 
-// Prevent the same user from adding the same movie twice
-WatchlistSchema.index({ userId: 1, tmdbId: 1 }, { unique: true });
+// Prevent the same profile from adding the same movie twice
+WatchlistSchema.index({ profileId: 1, tmdbId: 1 }, { unique: true });
 
 export default mongoose.model<IWatchlistItem>('Watchlist', WatchlistSchema);

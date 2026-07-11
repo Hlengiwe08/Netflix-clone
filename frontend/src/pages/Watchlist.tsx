@@ -4,15 +4,20 @@ import * as watchlistService from '../services/watchlistService';
 import WatchlistCard from '../components/WatchlistCard';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { useProfile } from '../context/ProfileContext';
 
 const Watchlist = () => {
+  const { activeProfile } = useProfile();
   const [items, setItems] = useState<WatchlistItem[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!activeProfile) return;
+
     const load = async () => {
+      setLoading(true);
       try {
-        const data = await watchlistService.getWatchlist();
+        const data = await watchlistService.getWatchlist(activeProfile._id);
         setItems(data);
       } catch (err) {
         console.error('Failed to load watchlist:', err);
@@ -21,11 +26,12 @@ const Watchlist = () => {
       }
     };
     load();
-  }, []);
+  }, [activeProfile]);
 
   const handleRemove = async (tmdbId: number) => {
+    if (!activeProfile) return;
     try {
-      await watchlistService.removeFromWatchlist(tmdbId);
+      await watchlistService.removeFromWatchlist(activeProfile._id, tmdbId);
       setItems((prev) => prev.filter((item) => item.tmdbId !== tmdbId));
     } catch (err) {
       console.error('Failed to remove from watchlist:', err);

@@ -4,19 +4,21 @@ import { Plus, Check, ArrowLeft } from 'lucide-react';
 import type { Movie } from '../types';
 import * as moviesService from '../services/moviesService';
 import * as watchlistService from '../services/watchlistService';
+import { useProfile } from '../context/ProfileContext';
 
 const IMAGE_BASE_URL = import.meta.env.VITE_TMDB_IMAGE_BASE_URL || 'https://image.tmdb.org/t/p';
 
 const MovieDetails = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { activeProfile } = useProfile();
   const [movie, setMovie] = useState<Movie | null>(null);
   const [loading, setLoading] = useState(true);
   const [inWatchlist, setInWatchlist] = useState(false);
   const [watchlistLoading, setWatchlistLoading] = useState(false);
 
   useEffect(() => {
-    if (!id) return;
+    if (!id || !activeProfile) return;
 
     const load = async () => {
       setLoading(true);
@@ -24,7 +26,7 @@ const MovieDetails = () => {
         const data = await moviesService.getMovieDetails(id);
         setMovie(data);
 
-        const watchlist = await watchlistService.getWatchlist();
+        const watchlist = await watchlistService.getWatchlist(activeProfile._id);
         setInWatchlist(watchlist.some((item) => item.tmdbId === data.id));
       } catch (err) {
         console.error('Failed to load movie details:', err);
@@ -34,18 +36,24 @@ const MovieDetails = () => {
     };
 
     load();
-  }, [id]);
+  }, [id, activeProfile]);
 
   const handleWatchlistToggle = async () => {
-    if (!movie) return;
+    if (!movie || !activeProfile) return;
     setWatchlistLoading(true);
 
     try {
       if (inWatchlist) {
-        await watchlistService.removeFromWatchlist(movie.id);
+        await watchlistService.removeFromWatchlist(activeProfile._id, movie.id);
         setInWatchlist(false);
       } else {
-        await watchlistService.addToWatchlist(movie.id, movie.title, movie.poster_path || '', 'movie');
+        await watchlistService.addToWatchlist(
+          activeProfile._id,
+          movie.id,
+          movie.title,
+          movie.poster_path || '',
+          'movie'
+        );
         setInWatchlist(true);
       }
     } catch (err) {

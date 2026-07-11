@@ -16,17 +16,16 @@ public class RecommendationsController : ControllerBase
         _tmdbService = tmdbService;
     }
 
-    [HttpGet("{userId}")]
-    public async Task<IActionResult> GetRecommendations(string userId)
+    [HttpGet("{profileId}")]
+    public async Task<IActionResult> GetRecommendations(string profileId)
     {
-        var watchlist = await _mongoDbService.GetWatchlistByUserIdAsync(userId);
+        var watchlist = await _mongoDbService.GetWatchlistByProfileIdAsync(profileId);
 
         if (watchlist.Count == 0)
         {
             return Ok(new { message = "No watchlist items found. Add movies to get recommendations.", results = new List<TmdbMovie>() });
         }
 
-        // Gather genre IDs from all watchlist movies (take up to 3 movies to keep it fast)
         var genreIdSet = new HashSet<int>();
         foreach (var item in watchlist.Take(3))
         {
@@ -36,7 +35,6 @@ public class RecommendationsController : ControllerBase
 
         var recommendations = await _tmdbService.DiscoverByGenresAsync(genreIdSet.ToList());
 
-        // Exclude movies already in the watchlist
         var watchlistIds = watchlist.Select(w => w.TmdbId).ToHashSet();
         var filtered = recommendations.Where(m => !watchlistIds.Contains(m.Id)).Take(20).ToList();
 

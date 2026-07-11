@@ -6,7 +6,9 @@ import Home from './pages/Home';
 import MovieDetails from './pages/MovieDetails';
 import SearchResults from './pages/SearchResults';
 import Watchlist from './pages/Watchlist';
+import ProfileSelect from './pages/ProfileSelect';
 import ProtectedRoute from './components/ProtectedRoute';
+import ProfileProtectedRoute from './components/ProfileProtectedRoute';
 
 function App() {
   return (
@@ -15,35 +17,43 @@ function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route
-        path="/browse"
+        path="/profiles"
         element={
           <ProtectedRoute>
-            <Home />
+            <ProfileSelect />
           </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/browse"
+        element={
+          <ProfileProtectedRoute>
+            <Home />
+          </ProfileProtectedRoute>
         }
       />
       <Route
         path="/movie/:id"
         element={
-          <ProtectedRoute>
+          <ProfileProtectedRoute>
             <MovieDetails />
-          </ProtectedRoute>
+          </ProfileProtectedRoute>
         }
       />
       <Route
         path="/search"
         element={
-          <ProtectedRoute>
+          <ProfileProtectedRoute>
             <SearchResults />
-          </ProtectedRoute>
+          </ProfileProtectedRoute>
         }
       />
       <Route
         path="/watchlist"
         element={
-          <ProtectedRoute>
+          <ProfileProtectedRoute>
             <Watchlist />
-          </ProtectedRoute>
+          </ProfileProtectedRoute>
         }
       />
     </Routes>

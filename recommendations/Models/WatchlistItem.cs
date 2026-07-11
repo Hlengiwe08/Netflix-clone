@@ -12,6 +12,9 @@ public class WatchlistItem
     [BsonElement("userId")]
     public ObjectId UserId { get; set; }
 
+    [BsonElement("profileId")]
+    public ObjectId ProfileId { get; set; }
+
     [BsonElement("tmdbId")]
     public int TmdbId { get; set; }
 

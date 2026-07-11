@@ -16,14 +16,14 @@ public class MongoDbService
         _watchlistCollection = database.GetCollection<WatchlistItem>("watchlists");
     }
 
-    public async Task<List<WatchlistItem>> GetWatchlistByUserIdAsync(string userId)
+    public async Task<List<WatchlistItem>> GetWatchlistByProfileIdAsync(string profileId)
     {
-        if (!ObjectId.TryParse(userId, out var objectId))
+        if (!ObjectId.TryParse(profileId, out var objectId))
         {
             return new List<WatchlistItem>();
         }
 
-        var filter = Builders<WatchlistItem>.Filter.Eq(w => w.UserId, objectId);
+        var filter = Builders<WatchlistItem>.Filter.Eq(w => w.ProfileId, objectId);
         return await _watchlistCollection.Find(filter).ToListAsync();
     }
 }

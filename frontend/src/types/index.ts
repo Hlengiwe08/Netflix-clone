@@ -69,3 +69,11 @@ export interface RecommendationsResponse {
   message?: string;
   results: RecommendedMovie[];
 }
+
+export interface Profile {
+  _id: string;
+  userId: string;
+  name: string;
+  color: string;
+  createdAt: string;
+}

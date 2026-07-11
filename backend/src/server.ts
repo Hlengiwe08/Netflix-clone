@@ -5,6 +5,7 @@ import dotenv from 'dotenv';
 import authRoutes from './routes/authRoutes';
 import moviesRoutes from './routes/moviesRoutes';
 import watchlistRoutes from './routes/watchlistRoutes';
+import profileRoutes from './routes/profileRoutes';
 
 dotenv.config();
 
@@ -22,6 +23,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/movies', moviesRoutes);
 app.use('/api/watchlist', watchlistRoutes);
+app.use('/api/profiles', profileRoutes);
 
 mongoose
   .connect(MONGO_URI)

@@ -19,7 +19,7 @@ const Register = () => {
 
     try {
       await register(email, password, name);
-      navigate('/browse');
+      navigate('/profiles');
     } catch (err: any) {
       setError(err.response?.data?.message || 'Registration failed');
     } finally {

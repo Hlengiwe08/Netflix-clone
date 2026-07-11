@@ -4,15 +4,15 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import * as moviesService from '../services/moviesService';
 import * as recommendationsService from '../services/recommendationsService';
-import { useAuth } from '../context/AuthContext';
+import { useProfile } from '../context/ProfileContext';
 import type { Movie } from '../types';
 
 const Home = () => {
-  const { user } = useAuth();
+  const { activeProfile } = useProfile();
 
   const fetchRecommendations = async (): Promise<{ results: Movie[] }> => {
-    if (!user) return { results: [] };
-    const data = await recommendationsService.getRecommendations(user.id);
+    if (!activeProfile) return { results: [] };
+    const data = await recommendationsService.getRecommendations(activeProfile._id);
     const mapped: Movie[] = data.results.map((r) => ({
       id: r.id,
       title: r.title,
