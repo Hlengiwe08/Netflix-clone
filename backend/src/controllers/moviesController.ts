@@ -15,8 +15,18 @@ export const getPopular = async (req: Request, res: Response) => {
 export const getDetails = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
-    const data = await tmdbService.getMovieDetails(id);
-    res.json(data);
+    const data: any = await tmdbService.getMovieDetails(id);
+
+    let certification = '';
+    const releaseDates = data.release_dates?.results || [];
+    const zaRelease = releaseDates.find((r: any) => r.iso_3166_1 === 'ZA');
+    const usRelease = releaseDates.find((r: any) => r.iso_3166_1 === 'US');
+    const match = zaRelease || usRelease;
+    if (match && match.release_dates.length > 0) {
+      certification = match.release_dates[0].certification;
+    }
+
+    res.json({ ...data, certification });
   } catch (error) {
     console.error('Get movie details error:', error);
     res.status(500).json({ message: 'Failed to fetch movie details' });

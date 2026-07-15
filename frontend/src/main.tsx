@@ -5,13 +5,16 @@ import './index.css'
 import App from './App.tsx'
 import { AuthProvider } from './context/AuthContext.tsx'
 import { ProfileProvider } from './context/ProfileContext.tsx'
+import { MovieModalProvider } from './context/MovieModalContext.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
       <AuthProvider>
         <ProfileProvider>
-          <App />
+          <MovieModalProvider>
+            <App />
+          </MovieModalProvider>
         </ProfileProvider>
       </AuthProvider>
     </BrowserRouter>

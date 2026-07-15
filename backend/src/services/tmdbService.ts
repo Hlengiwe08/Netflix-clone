@@ -17,7 +17,7 @@ export const getPopularMovies = async (page: number = 1) => {
 
 export const getMovieDetails = async (movieId: string) => {
   const response = await tmdbClient.get(`/movie/${movieId}`, {
-    params: { api_key: getApiKey() },
+    params: { api_key: getApiKey(), append_to_response: 'credits, release_dates'},
   });
   return response.data;
 };

@@ -4,6 +4,7 @@ import { Play, Info } from 'lucide-react';
 import type { Movie } from '../types';
 import * as moviesService from '../services/moviesService';
 import TrailerModal from './TrailerModal';
+import { useMovieModal } from '../context/MovieModalContext';
 
 const IMAGE_BASE_URL = import.meta.env.VITE_TMDB_IMAGE_BASE_URL || 'https://image.tmdb.org/t/p';
 
@@ -13,6 +14,7 @@ const Hero = () => {
   const [showTrailer, setShowTrailer] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const navigate = useNavigate();
+  const { openMovie } = useMovieModal();
 
   useEffect(() => {
     const loadHero = async () => {
@@ -79,7 +81,7 @@ const Hero = () => {
             Play
           </button>
           <button
-            onClick={() => navigate(`/movie/${movie.id}`)}
+            onClick={() => openMovie(movie.id)}
             className="flex items-center gap-2 bg-white/20 text-white px-6 py-2 rounded font-semibold hover:bg-white/30 transition"
           >
             <Info size={20} />

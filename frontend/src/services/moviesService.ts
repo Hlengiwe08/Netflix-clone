@@ -6,7 +6,7 @@ export const getPopularMovies = async (page: number = 1): Promise<MoviesResponse
   return response.data;
 };
 
-export const getMovieDetails = async (id: string): Promise<Movie> => {
+export const getMovieDetails = async (id: string): Promise<MovieFullDetails> => {
   const response = await api.get<Movie>(`/movies/${id}`);
   return response.data;
 };

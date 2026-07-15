@@ -77,3 +77,14 @@ export interface Profile {
   color: string;
   createdAt: string;
 }
+
+export interface CastMember {
+  id: number;
+  name: string;
+}
+
+export interface MovieFullDetails extends Movie {
+  genres?: { id: number; name: string }[];
+  credits?: { cast: CastMember[] };
+  certification?: string;
+}
