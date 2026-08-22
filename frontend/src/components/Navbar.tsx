@@ -1,4 +1,5 @@
-import { useState, useEffect, FormEvent } from 'react';
+import { useState, useEffect } from 'react';
+import type { FormEvent } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Search, X, Bell, ChevronDown } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -28,13 +29,12 @@ const Navbar = () => {
   };
 
   const navLinks = [
-    { label: 'Home', path: '/browse' },
-    { label: 'TV Shows', path: '#' },
-    { label: 'Movies', path: '#' },
-    { label: 'New & Popular', path: '#' },
-    { label: 'My List', path: '/watchlist' },
-    { label: 'Browse by Languages', path: '#' },
-  ];
+  { label: 'Home', path: '/browse' },
+  { label: 'TV Shows', path: '/tv-shows' },
+  { label: 'Movies', path: '/movies' },
+  { label: 'New & Popular', path: '/new-and-popular' },
+  { label: 'My List', path: '/watchlist' },
+];
 
   return (
     <nav

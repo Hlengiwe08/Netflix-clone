@@ -60,10 +60,20 @@ const ProfileSelect = () => {
           <div key={profile._id} className="flex flex-col items-center gap-2">
             <button
               onClick={() => handleSelect(profile)}
-              className="relative w-24 h-24 md:w-32 md:h-32 rounded-md flex items-center justify-center text-white text-3xl md:text-4xl font-bold transition hover:ring-4 hover:ring-white"
-              style={{ backgroundColor: profile.color }}
+              className="relative w-24 h-24 md:w-32 md:h-32 rounded-md flex items-center justify-center text-white text-3xl md:text-4xl font-bold transition hover:ring-4 hover:ring-white overflow-hidden"
+              style={{
+                background: profile.isKids
+                  ? 'linear-gradient(135deg, #ff6b6b, #f5a623, #4dd0e1, #7c4dff)'
+                  : profile.color,
+              }}
             >
-              {profile.name.charAt(0).toUpperCase()}
+              {profile.isKids ? (
+                <span className="text-white text-lg md:text-xl font-extrabold italic drop-shadow">
+                  KIDS
+                </span>
+              ) : (
+                profile.name.charAt(0).toUpperCase()
+              )}
               {manageMode && (
                 <span className="absolute inset-0 bg-black/50 flex items-center justify-center rounded-md">
                   <Pencil size={28} className="text-white" />
@@ -71,7 +81,7 @@ const ProfileSelect = () => {
               )}
             </button>
             <span className="text-neutral-400 text-sm md:text-base">{profile.name}</span>
-            {manageMode && profiles.length > 1 && (
+            {manageMode && !profile.isKids && profiles.length > 1 && (
               <button
                 onClick={() => handleRemove(profile._id)}
                 className="text-neutral-500 hover:text-red-500 text-xs flex items-center gap-1 transition"

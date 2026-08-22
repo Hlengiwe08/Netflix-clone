@@ -75,6 +75,7 @@ export interface Profile {
   userId: string;
   name: string;
   color: string;
+  isKids: boolean;
   createdAt: string;
 }
 
@@ -88,3 +89,25 @@ export interface MovieFullDetails extends Movie {
   credits?: { cast: CastMember[] };
   certification?: string;
 }
+
+export interface TVShow {
+  id: number;
+  name: string;
+  overview: string;
+  poster_path: string | null;
+  backdrop_path: string | null;
+  first_air_date: string;
+  vote_average: number;
+  genre_ids: number[];
+}
+
+export interface TVShowFullDetails extends TVShow {
+  genres?: { id: number; name: string }[];
+  credits?: { cast: CastMember[] };
+  certification?: string;
+  number_of_seasons?: number;
+}
+
+export type MediaItem =
+  | ({ mediaType: 'movie' } & Movie)
+  | ({ mediaType: 'tv' } & TVShow);

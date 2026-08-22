@@ -26,18 +26,38 @@ public class RecommendationsController : ControllerBase
             return Ok(new { message = "No watchlist items found. Add movies to get recommendations.", results = new List<TmdbMovie>() });
         }
 
-        var genreIdSet = new HashSet<int>();
-        foreach (var item in watchlist.Take(3))
+        var movieGenreIds = new HashSet<int>();
+        var tvGenreIds = new HashSet<int>();
+
+        foreach (var item in watchlist.Take(5))
         {
-            var genres = await _tmdbService.GetGenreIdsForMovieAsync(item.TmdbId);
-            foreach (var g in genres) genreIdSet.Add(g);
+            if (item.MediaType == "tv")
+            {
+                var genres = await _tmdbService.GetTVGenreIdsAsync(item.TmdbId);
+                foreach (var g in genres) tvGenreIds.Add(g);
+            }
+            else
+            {
+                var genres = await _tmdbService.GetGenreIdsForMovieAsync(item.TmdbId);
+                foreach (var g in genres) movieGenreIds.Add(g);
+            }
         }
 
-        var recommendations = await _tmdbService.DiscoverByGenresAsync(genreIdSet.ToList());
+        var movieRecs = movieGenreIds.Count > 0
+            ? await _tmdbService.DiscoverByGenresAsync(movieGenreIds.ToList())
+            : new List<TmdbMovie>();
+
+        var tvRecs = tvGenreIds.Count > 0
+            ? await _tmdbService.DiscoverTVByGenresAsync(tvGenreIds.ToList())
+            : new List<TmdbMovie>();
 
         var watchlistIds = watchlist.Select(w => w.TmdbId).ToHashSet();
-        var filtered = recommendations.Where(m => !watchlistIds.Contains(m.Id)).Take(20).ToList();
 
-        return Ok(new { results = filtered });
+        var combined = movieRecs.Concat(tvRecs)
+            .Where(m => !watchlistIds.Contains(m.Id))
+            .Take(20)
+            .ToList();
+
+        return Ok(new { results = combined });
     }
 }

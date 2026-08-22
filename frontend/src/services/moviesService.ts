@@ -1,18 +1,24 @@
 import api from './api';
-import type { MoviesResponse, Movie, Genre } from '../types';
+import type { MoviesResponse, Genre, VideosResponse, MovieFullDetails } from '../types';
 
-export const getPopularMovies = async (page: number = 1): Promise<MoviesResponse> => {
-  const response = await api.get<MoviesResponse>('/movies/popular', { params: { page } });
+export const getPopularMovies = async (page: number = 1, kids: boolean = false): Promise<MoviesResponse> => {
+  const response = await api.get<MoviesResponse>('/movies/popular', { params: { page, kids } });
   return response.data;
 };
 
 export const getMovieDetails = async (id: string): Promise<MovieFullDetails> => {
-  const response = await api.get<Movie>(`/movies/${id}`);
+  const response = await api.get<MovieFullDetails>(`/movies/${id}`);
   return response.data;
 };
 
-export const getMoviesByGenre = async (genreId: number, page: number = 1): Promise<MoviesResponse> => {
-  const response = await api.get<MoviesResponse>(`/movies/genre/${genreId}`, { params: { page } });
+export const getMoviesByGenre = async (
+  genreId: number,
+  page: number = 1,
+  kids: boolean = false
+): Promise<MoviesResponse> => {
+  const response = await api.get<MoviesResponse>(`/movies/genre/${genreId}`, {
+    params: { page, kids },
+  });
   return response.data;
 };
 
@@ -26,9 +32,17 @@ export const searchMovies = async (query: string, page: number = 1): Promise<Mov
   return response.data;
 };
 
-import type { VideosResponse } from '../types';
-
 export const getMovieVideos = async (id: string): Promise<VideosResponse> => {
   const response = await api.get<VideosResponse>(`/movies/${id}/videos`);
+  return response.data;
+};
+
+export const getNowPlayingMovies = async (page: number = 1): Promise<MoviesResponse> => {
+  const response = await api.get<MoviesResponse>('/movies/now-playing', { params: { page } });
+  return response.data;
+};
+
+export const getUpcomingMovies = async (page: number = 1): Promise<MoviesResponse> => {
+  const response = await api.get<MoviesResponse>('/movies/upcoming', { params: { page } });
   return response.data;
 };

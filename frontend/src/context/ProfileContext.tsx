@@ -36,9 +36,10 @@ export const ProfileProvider = ({ children }: { children: ReactNode }) => {
     try {
       let fetched = await profileService.getProfiles();
 
-      if (fetched.length === 0) {
+      const hasNonKidsProfile = fetched.some((p) => !p.isKids);
+      if (!hasNonKidsProfile) {
         const created = await profileService.createProfile(user.name, AVATAR_COLORS[0]);
-        fetched = [created];
+        fetched = [...fetched, created];
       }
 
       setProfiles(fetched);

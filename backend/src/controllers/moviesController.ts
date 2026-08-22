@@ -4,7 +4,8 @@ import * as tmdbService from '../services/tmdbService';
 export const getPopular = async (req: Request, res: Response) => {
   try {
     const page = parseInt(req.query.page as string) || 1;
-    const data = await tmdbService.getPopularMovies(page);
+    const kids = req.query.kids === 'true';
+    const data = await tmdbService.getPopularMovies(page, kids);
     res.json(data);
   } catch (error) {
     console.error('Get popular movies error:', error);
@@ -37,7 +38,8 @@ export const getByGenre = async (req: Request, res: Response) => {
   try {
     const { genreId } = req.params;
     const page = parseInt(req.query.page as string) || 1;
-    const data = await tmdbService.getMoviesByGenre(parseInt(genreId), page);
+    const kids = req.query.kids === 'true';
+    const data = await tmdbService.getMoviesByGenre(parseInt(genreId), page, kids);
     res.json(data);
   } catch (error) {
     console.error('Get movies by genre error:', error);
@@ -57,7 +59,7 @@ export const getAllGenres = async (req: Request, res: Response) => {
 
 export const search = async (req: Request, res: Response) => {
   try {
-    const query = req.query.q as string;
+    const query = typeof req.query.q === 'string' ? req.query.q : '';
     const page = parseInt(req.query.page as string) || 1;
     if (!query) {
       return res.status(400).json({ message: 'Query parameter "q" is required' });
@@ -78,5 +80,27 @@ export const getVideos = async (req: Request, res: Response) => {
   } catch (error) {
     console.error('Get movie videos error:', error);
     res.status(500).json({ message: 'Failed to fetch movie videos' });
+  }
+};
+
+export const getNowPlaying = async (req: Request, res: Response) => {
+  try {
+    const page = parseInt(req.query.page as string) || 1;
+    const data = await tmdbService.getNowPlayingMovies(page);
+    res.json(data);
+  } catch (error) {
+    console.error('Get now playing error:', error);
+    res.status(500).json({ message: 'Failed to fetch now playing movies' });
+  }
+};
+
+export const getUpcoming = async (req: Request, res: Response) => {
+  try {
+    const page = parseInt(req.query.page as string) || 1;
+    const data = await tmdbService.getUpcomingMovies(page);
+    res.json(data);
+  } catch (error) {
+    console.error('Get upcoming error:', error);
+    res.status(500).json({ message: 'Failed to fetch upcoming movies' });
   }
 };

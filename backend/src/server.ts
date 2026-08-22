@@ -6,6 +6,7 @@ import authRoutes from './routes/authRoutes';
 import moviesRoutes from './routes/moviesRoutes';
 import watchlistRoutes from './routes/watchlistRoutes';
 import profileRoutes from './routes/profileRoutes';
+import tvRoutes from './routes/tvRoutes';
 
 dotenv.config();
 
@@ -15,6 +16,7 @@ const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/netflix-cl
 
 app.use(cors());
 app.use(express.json());
+app.use('/api/tv', tvRoutes);
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'Server is running' });

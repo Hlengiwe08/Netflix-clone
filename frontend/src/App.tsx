@@ -10,6 +10,9 @@ import ProfileSelect from './pages/ProfileSelect';
 import ProtectedRoute from './components/ProtectedRoute';
 import ProfileProtectedRoute from './components/ProfileProtectedRoute';
 import MovieModal from './components/MovieModal';
+import TVShows from './pages/TVShows';
+import Movies from './pages/Movies';
+import NewAndPopular from './pages/NewAndPopular';
 
 function App() {
   return (
@@ -58,6 +61,30 @@ function App() {
             </ProfileProtectedRoute>
           }
         />
+        <Route
+          path="/tv-shows"
+          element={
+            <ProfileProtectedRoute>
+              <TVShows />
+            </ProfileProtectedRoute>
+          }
+        />
+        <Route
+  path="/movies"
+  element={
+    <ProfileProtectedRoute>
+      <Movies />
+    </ProfileProtectedRoute>
+  }
+/>
+<Route
+  path="/new-and-popular"
+  element={
+    <ProfileProtectedRoute>
+      <NewAndPopular />
+    </ProfileProtectedRoute>
+  }
+/>
       </Routes>
       <MovieModal />
     </>

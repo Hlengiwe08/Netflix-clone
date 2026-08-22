@@ -4,6 +4,7 @@ export interface IProfile extends Document {
   userId: mongoose.Types.ObjectId;
   name: string;
   color: string;
+  isKids: boolean;
   createdAt: Date;
 }
 
@@ -22,6 +23,10 @@ const ProfileSchema: Schema = new Schema({
     type: String,
     required: true,
     default: '#e50914',
+  },
+  isKids: {
+    type: Boolean,
+    default: false,
   },
   createdAt: {
     type: Date,

@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { Play, Info } from 'lucide-react';
 import type { Movie } from '../types';
 import * as moviesService from '../services/moviesService';
@@ -8,37 +7,51 @@ import { useMovieModal } from '../context/MovieModalContext';
 
 const IMAGE_BASE_URL = import.meta.env.VITE_TMDB_IMAGE_BASE_URL || 'https://image.tmdb.org/t/p';
 
-const Hero = () => {
+const Hero = ({ kidsMode = false }: { kidsMode?: boolean }) => {
   const [movie, setMovie] = useState<Movie | null>(null);
   const [trailerKey, setTrailerKey] = useState<string | null>(null);
   const [showTrailer, setShowTrailer] = useState(false);
   const [showModal, setShowModal] = useState(false);
-  const navigate = useNavigate();
   const { openMovie } = useMovieModal();
 
   useEffect(() => {
+    let cancelled = false;
+
     const loadHero = async () => {
       try {
-        const data = await moviesService.getPopularMovies(1);
+        const data = await moviesService.getPopularMovies(1, kidsMode);
         const randomIndex = Math.floor(Math.random() * Math.min(5, data.results.length));
         const chosen = data.results[randomIndex];
+
+        if (cancelled) return;
         setMovie(chosen);
+        setTrailerKey(null);
+        setShowTrailer(false);
 
         const videos = await moviesService.getMovieVideos(String(chosen.id));
         const trailer = videos.results.find(
           (v) => v.site === 'YouTube' && v.type === 'Trailer'
         );
+
+        if (cancelled) return;
+
         if (trailer) {
           setTrailerKey(trailer.key);
-          const timer = setTimeout(() => setShowTrailer(true), 1500);
-          return () => clearTimeout(timer);
+          setTimeout(() => {
+            if (!cancelled) setShowTrailer(true);
+          }, 1500);
         }
       } catch (err) {
         console.error('Failed to load hero movie:', err);
       }
     };
+
     loadHero();
-  }, []);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [kidsMode]);
 
   if (!movie) {
     return <div className="h-[70vh] bg-neutral-900 animate-pulse" />;
